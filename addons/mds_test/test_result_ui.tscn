@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c8i05cpny8ecr"]
+
+[ext_resource type="Script" uid="uid://cpx8ploga7nme" path="res://addons/mds_test/test_result_ui.gd" id="1_xmiew"]
+
+[node name="TestResultUI" type="FoldableContainer" unique_id=1137071918 groups=["test_line_ui"]]
+folded = true
+title = "[3/10] Test 1"
+script = ExtResource("1_xmiew")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=364540346]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
