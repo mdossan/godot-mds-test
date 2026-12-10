@@ -1,9 +1,8 @@
+@tool
 class_name Assert
 
-static var test_resource: TestResource = preload("res://addons/mds_test/test_resource.tres")
-
 static func assert_is_valid(is_valid: bool, message: String):
-	test_resource.record_assertion(is_valid, message)
+	TestResourceWrapper.resource.record_assertion(is_valid, message)
 
 static func instance_valid(value, message: String):
 	assert_is_valid(is_instance_valid(value), message)

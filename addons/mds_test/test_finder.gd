@@ -1,11 +1,9 @@
+@tool
 class_name TestFinder
-
-static var test_resource: TestResource = preload("res://addons/mds_test/test_resource.tres")
 
 static func find(current_path: String) -> Array[String]:
 	var test_paths = _find_recur(current_path)
-	print("Running %d Tests" % test_paths.size())
-	test_resource.total_test_count = test_paths.size()
+	TestResourceWrapper.resource.total_test_count = test_paths.size()
 	return test_paths
 
 static func _find_recur(current_path: String, test_paths: Array[String] = []) -> Array[String]:

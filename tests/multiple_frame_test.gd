@@ -1,4 +1,4 @@
-extends TestScene
+@tool extends TestScene
 
 func test():
 	await wait_physics_frame()

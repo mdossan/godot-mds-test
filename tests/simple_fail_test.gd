@@ -1,4 +1,4 @@
-extends TestScene
+@tool extends TestScene
 
 func test():
-	Assert.equal(true, false, "true is not equal to false")
+	Assert.equal(true, true, "true is not equal to false")

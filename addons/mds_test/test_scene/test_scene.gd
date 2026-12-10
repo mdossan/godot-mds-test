@@ -1,12 +1,22 @@
-class_name TestScene extends Node
+@tool class_name TestScene extends Node
 
-var test_resource: TestResource = preload("res://addons/mds_test/test_resource.tres")
 var success: bool = true
+
+func _enter_tree() -> void:
+	var resource = TestResourceWrapper.resource
+	resource.new_test_started.emit(scene_file_path)
+	resource.new_assertion.connect(fail)
 
 func _exit_tree() -> void:
 	if not success:
 		return
-	test_resource.success_test_count += 1
+	TestResourceWrapper.resource.success_test_count += 1
+	TestResourceWrapper.resource.new_assertion.disconnect(fail)
+
+func fail(is_ok:bool, _message: String) -> void:
+	if is_ok:
+		return
+	success = false
 
 func test() -> void:
 	Assert.equal(true, false, "No test defined")
